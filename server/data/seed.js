@@ -5,7 +5,7 @@ export const initialSeed = {
     "phone": "9426458161",
     "whatsapp": "919426458161",
     "email": "ahmedabadholidaytours@gmail.com",
-    "website": "https://ahmedabadholidaytours.in",
+    "website": "https://www.ahmedabadholidaytours.com",
     "instagramUrl": "https://www.instagram.com/ahmedabad_holiday_tours/",
     "facebookUrl": "https://facebook.com/ahmedabadholidaytours",
     "address": "Shiromani Complex, Opp. National Expressway 1, Haridarshan Park, C.T.M, Hatkeshwar, Ahmedabad, Gujarat – 380009, India.",

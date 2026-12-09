@@ -93,21 +93,24 @@ function sanitizePublicSettings(settings) {
 
 function getRequestOrigin(req) {
   const host = (req?.headers?.["x-forwarded-host"] || req?.headers?.host || "").split(",")[0].trim();
-  const proto = (req?.headers?.["x-forwarded-proto"] || "http").split(",")[0].trim();
+  const rawProto = (req?.headers?.["x-forwarded-proto"] || "").split(",")[0].trim();
   if (!host || host.startsWith("localhost") || host.startsWith("127.0.0.1")) {
     return null;
   }
+  const proto = rawProto === "http" ? "https" : rawProto || "https";
   return `${proto}://${host}`;
 }
 
 function serveStatic(res, filePath, req) {
   const safePath = path.normalize(filePath);
-  if (!safePath.startsWith(PUBLIC_DIR) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
+  if (!safePath.startsWith(PUBLIC_DIR) || !fs.existsSync(safePath)) {
     return false;
   }
+  const stat = fs.statSync(safePath);
+  if (stat.isDirectory()) return false;
   const ext = path.extname(safePath).toLowerCase();
   const mime = MIME_TYPES[ext] || "application/octet-stream";
-  const headers = { "Content-Type": mime };
+  const headers = { "Content-Type": mime, "Content-Length": stat.size };
   if ([".html", ".js", ".css"].includes(ext)) {
     headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
     headers["Pragma"] = "no-cache";
@@ -116,8 +119,9 @@ function serveStatic(res, filePath, req) {
     let html = fs.readFileSync(safePath, "utf-8");
     const liveOrigin = getRequestOrigin(req);
     if (liveOrigin) {
-      html = html.replace(/https:\/\/ahmedabadholidaytours\.in/g, liveOrigin);
+      html = html.replace(/https:\/\/www\.ahmedabadholidaytours\.com/g, liveOrigin);
     }
+    headers["Content-Length"] = Buffer.byteLength(html, "utf-8");
     res.writeHead(200, headers);
     res.end(html);
     return true;
@@ -553,13 +557,13 @@ const server = http.createServer(async (req, res) => {
         res,
         200,
         "text/plain; charset=utf-8",
-        "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: https://ahmedabadholidaytours.in/sitemap.xml\n"
+        "User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: https://www.ahmedabadholidaytours.com/sitemap.xml\n"
       );
     }
 
     if (pathname === "/sitemap.xml") {
       const db = readDb();
-      const base = (db.settings.website || "https://ahmedabadholidaytours.in").replace(/\/$/, "");
+      const base = (db.settings.website || "https://www.ahmedabadholidaytours.com").replace(/\/$/, "");
       const urls = ["/", "/about.html", "/taxis.html", "/packages.html", "/routes.html", "/blog.html", "/faqs.html", "/contact.html"];
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
