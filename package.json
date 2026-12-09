@@ -1,0 +1,11 @@
+{
+  "name": "ahmedabad-holiday-tours",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ahmedabad Holiday Tours - All Gujarat Tours, Travels, Cab Services, Admin Panel & Invoice Generator",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  }
+}

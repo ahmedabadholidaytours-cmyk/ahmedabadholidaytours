@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel &amp; Invoice Generator | Ahmedabad Holiday Tours</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="stylesheet" href="css/admin.css?v=6" />
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- Admin Login -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <img src="images/logo.jpg" alt="Ahmedabad Holiday Tours Logo" />
+      <h2 style="margin:0 0 4px; color:var(--maroon-dark);">Ahmedabad Holiday Tours</h2>
+      <p style="margin:0 0 20px; color:var(--muted); font-size:0.9rem;">Admin Control Panel &amp; GST Invoice Desk</p>
+      <form id="loginForm" style="text-align:left; display:flex; flex-direction:column; gap:12px;">
+        <div class="field">
+          <label for="adminPasswordInput">Admin Password</label>
+          <input id="adminPasswordInput" type="password" placeholder="Enter admin password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Sign In to Dashboard</button>
+      </form>
+      <p style="margin:14px 0 0; font-size:0.8rem; color:var(--muted);">
+        Default password: <code>admin123</code> (Change anytime in Settings)
+      </p>
+      <a href="index.html" style="display:inline-block; margin-top:12px; font-size:0.86rem; color:var(--maroon); font-weight:700;">← Back to Public Website</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="dashboardView" class="admin-shell hidden">
+    <aside class="sidebar no-print">
+      <div class="sidebar-brand">
+        <img src="images/logo.jpg" alt="Logo" />
+        <div>
+          <strong style="display:block; font-size:0.95rem;">Ahmedabad Holiday Tours</strong>
+          <span style="font-size:0.72rem; color:var(--gold-bright);">Admin &amp; Billing</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-tab="overview">📊 Overview</button>
+        <button class="nav-item" data-tab="bookings">📅 Bookings <span id="badgePending" class="badge badge-pending">0</span></button>
+        <button class="nav-item" data-tab="invoices">🧾 Invoice Creator</button>
+        <button class="nav-item" data-tab="taxis">🚕 Manage Taxis</button>
+        <button class="nav-item" data-tab="packages">🗺️ Tour Packages</button>
+        <button class="nav-item" data-tab="routes">🛣️ Gujarat Routes</button>
+        <button class="nav-item" data-tab="blogs">📝 Blog Posts</button>
+        <button class="nav-item" data-tab="settings">⚙️ Brand &amp; Settings</button>
+      </nav>
+
+      <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+        <a href="index.html" target="_blank" class="btn btn-gold" style="width:100%;">View Live Website ↗</a>
+        <button id="logoutBtn" class="btn btn-outline" style="width:100%; background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.2);">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="top-bar no-print">
+        <div>
+          <h1 id="pageTitle" style="margin:0; font-size:1.55rem; color:var(--maroon-dark);">Dashboard Overview</h1>
+          <span style="font-size:0.85rem; color:var(--muted);">Manage bookings, cabs, packages, routes, and create PDF invoices</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="switchTab('invoices'); resetInvoiceForm();">+ New Invoice</button>
+          <a href="index.html" target="_blank" class="btn btn-outline">Live Site</a>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Strip -->
+      <div class="mobile-tabs no-print" id="mobileTabs">
+        <button class="nav-item active" data-tab="overview">Overview</button>
+        <button class="nav-item" data-tab="bookings">Bookings</button>
+        <button class="nav-item" data-tab="invoices">Invoices</button>
+        <button class="nav-item" data-tab="taxis">Taxis</button>
+        <button class="nav-item" data-tab="packages">Packages</button>
+        <button class="nav-item" data-tab="routes">Routes</button>
+        <button class="nav-item" data-tab="blogs">Blogs</button>
+        <button class="nav-item" data-tab="settings">Settings</button>
+      </div>
+
+      <!-- TAB: OVERVIEW -->
+      <section id="tab-overview" class="tab-section">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Latest Booking Inquiries</h3>
+            <button class="btn btn-outline" onclick="switchTab('bookings')">Manage All Bookings →</button>
+          </div>
+          <div class="table-wrap" id="overviewBookings"></div>
+        </div>
+      </section>
+
+      <!-- TAB: BOOKINGS -->
+      <section id="tab-bookings" class="tab-section hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>All Customer Bookings &amp; Inquiries</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="bookingSearch" type="text" placeholder="Search name or phone..." style="padding:8px 12px; border-radius:10px; border:1px solid var(--border);" />
+              <select id="bookingStatusFilter" style="padding:8px 12px; border-radius:10px; border:1px solid var(--border);">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap" id="bookingsTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: INVOICES & INVOICE CREATOR -->
+      <section id="tab-invoices" class="tab-section hidden">
+        <div class="panel saved-invoices-pane no-print">
+          <div class="panel-head">
+            <h3>Saved Invoices</h3>
+            <button class="btn btn-primary" onclick="resetInvoiceForm()">+ Create Blank Invoice</button>
+          </div>
+          <div class="table-wrap" id="invoicesTableWrap"></div>
+        </div>
+
+        <div class="invoice-studio">
+          <!-- Left: Invoice Form Builder -->
+          <div class="panel invoice-builder-pane no-print">
+            <div class="panel-head">
+              <h3 id="invBuilderHeading">Create / Edit Invoice</h3>
+              <button type="button" class="btn btn-outline" onclick="resetInvoiceForm()">Clear</button>
+            </div>
+
+            <form id="invoiceForm" style="display:flex; flex-direction:column; gap:14px;">
+              <input type="hidden" id="invEditId" />
+              <div class="form-grid">
+                <div class="field">
+                  <label>Invoice Number</label>
+                  <input id="invNumber" placeholder="Auto (e.g. AHT-2026-1002)" />
+                </div>
+                <div class="field">
+                  <label>Invoice Date</label>
+                  <input id="invDate" type="date" required />
+                </div>
+                <div class="field">
+                  <label>Customer Name *</label>
+                  <input id="invCustName" required placeholder="Client / Company Name" />
+                </div>
+                <div class="field">
+                  <label>Customer Phone *</label>
+                  <input id="invCustPhone" required placeholder="Mobile number" />
+                </div>
+                <div class="field">
+                  <label>Customer Email</label>
+                  <input id="invCustEmail" type="email" placeholder="Optional" />
+                </div>
+                <div class="field">
+                  <label>Customer GSTIN (Optional)</label>
+                  <input id="invCustGst" placeholder="For B2B GST bill" />
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label>Customer Address</label>
+                  <input id="invCustAddress" placeholder="City / Address" />
+                </div>
+                <div class="field">
+                  <label>Car / Vehicle Name</label>
+                  <input id="invCarName" list="invCarSuggestions" placeholder="e.g. Toyota Innova Crysta" />
+                  <datalist id="invCarSuggestions"></datalist>
+                </div>
+                <div class="field">
+                  <label>Vehicle Number (Optional)</label>
+                  <input id="invCarNumber" placeholder="e.g. GJ-01-HT-9426" />
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label>Trip / Route Summary</label>
+                  <input id="invTripSummary" placeholder="e.g. Ahmedabad -> Dwarka -> Somnath (5 Days Round Trip)" />
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+                  <strong style="color:var(--maroon); font-size:0.86rem; text-transform:uppercase;">Line Items</strong>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="addInvoiceItem('Outstation Cab Charges (Km)', 300, 'Km', 18)">+ Cab Km</button>
+                    <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="addInvoiceItem('Driver Allowance', 1, 'Days', 400)">+ Driver DA</button>
+                    <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="addInvoiceItem('Toll Tax & Parking Charges', 1, 'Trip', 500)">+ Toll/Park</button>
+                    <button type="button" class="btn btn-gold" style="padding:5px 10px; font-size:0.78rem;" onclick="addInvoiceItem('', 1, 'Trip', 0)">+ Row</button>
+                  </div>
+                </div>
+                <div id="invItemsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>Discount (₹)</label>
+                  <input id="invDiscount" type="number" min="0" value="0" />
+                </div>
+                <div class="field">
+                  <label>GST Rate</label>
+                  <select id="invGstRate">
+                    <option value="0">0% (Non-GST Bill)</option>
+                    <option value="5" selected>5% (2.5% CGST + 2.5% SGST)</option>
+                    <option value="12">12% (6% CGST + 6% SGST)</option>
+                    <option value="18">18% (9% CGST + 9% SGST)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Advance Received (₹)</label>
+                  <input id="invAdvance" type="number" min="0" value="0" />
+                </div>
+                <div class="field">
+                  <label>Payment Status</label>
+                  <select id="invStatus">
+                    <option value="Unpaid">Unpaid</option>
+                    <option value="Partial">Partial</option>
+                    <option value="Paid">Paid</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:1 / -1;">
+                  <label>Notes on Invoice</label>
+                  <textarea id="invNotes" rows="2">Thank you for traveling with Ahmedabad Holiday Tours! 24x7 Support: 9426458161</textarea>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">💾 Save Invoice</button>
+                <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ Print / Save PDF</button>
+                <button type="button" class="btn btn-success" onclick="shareInvoiceWhatsApp()">💬 WhatsApp Bill</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Live Printable A4 Invoice Preview -->
+          <div class="invoice-sheet" id="invoicePreview"></div>
+        </div>
+      </section>
+
+      <!-- TAB: TAXIS -->
+      <section id="tab-taxis" class="tab-section hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Manage Fleet &amp; Taxi Rates</h3>
+            <button class="btn btn-primary" onclick="openTaxiModal()">+ Add New Taxi</button>
+          </div>
+          <div class="table-wrap" id="taxisTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: PACKAGES -->
+      <section id="tab-packages" class="tab-section hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Manage Gujarat Tour Packages</h3>
+            <button class="btn btn-primary" onclick="openPackageModal()">+ Add Tour Package</button>
+          </div>
+          <div class="table-wrap" id="packagesTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: ROUTES -->
+      <section id="tab-routes" class="tab-section hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Manage All-Gujarat Cab Routes</h3>
+            <button class="btn btn-primary" onclick="openRouteModal()">+ Add Route</button>
+          </div>
+          <div class="table-wrap" id="routesAdminTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: BLOGS -->
+      <section id="tab-blogs" class="tab-section hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Manage Travel Blog Articles (SEO Long-Form)</h3>
+            <button class="btn btn-primary" onclick="openBlogModal()">+ Write New Blog Post</button>
+          </div>
+          <div class="table-wrap" id="blogsAdminTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section id="tab-settings" class="tab-section hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Brand, Contact, Social Links, GST &amp; Invoice Settings</h3>
+          </div>
+          <form id="settingsForm" class="form-grid">
+            <div class="field"><label>Brand Name</label><input name="brandName" /></div>
+            <div class="field"><label>Tagline</label><input name="tagline" /></div>
+            <div class="field"><label>Primary Phone</label><input name="phone" /></div>
+            <div class="field"><label>WhatsApp Number (with 91)</label><input name="whatsapp" /></div>
+            <div class="field"><label>Booking Email</label><input name="email" /></div>
+            <div class="field"><label>Website URL</label><input name="website" /></div>
+            <div class="field"><label>Instagram URL</label><input name="instagramUrl" placeholder="https://instagram.com/..." /></div>
+            <div class="field"><label>Facebook URL</label><input name="facebookUrl" placeholder="https://facebook.com/..." /></div>
+            <div class="field" style="grid-column:1 / -1;"><label>Office Address</label><input name="address" /></div>
+            <div class="field"><label>GSTIN Number</label><input name="gstNumber" /></div>
+            <div class="field"><label>PAN Number</label><input name="panNumber" /></div>
+            <div class="field"><label>Invoice Prefix</label><input name="invoicePrefix" /></div>
+            <div class="field"><label>New Admin Password (leave blank to keep)</label><input name="newAdminPassword" type="password" placeholder="Min 4 chars" /></div>
+            <div class="field" style="grid-column:1 / -1;"><label>Bank &amp; UPI Payment Details</label><input name="bankDetails" /></div>
+            <div class="field" style="grid-column:1 / -1;"><label>Default Invoice Terms &amp; Conditions</label><textarea name="invoiceTerms" rows="3"></textarea></div>
+            <div style="grid-column:1 / -1;">
+              <button type="submit" class="btn btn-primary">Save All Settings</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reusable Editor Modal for Taxi / Package / Route -->
+  <div class="modal-backdrop" id="editorModal">
+    <div class="modal-card" id="editorModalCard"></div>
+  </div>
+
+  <script src="js/admin.js?v=6"></script>
+</body>
+</html>
