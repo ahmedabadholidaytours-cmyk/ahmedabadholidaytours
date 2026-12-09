@@ -91,7 +91,16 @@ function sanitizePublicSettings(settings) {
   return rest;
 }
 
-function serveStatic(res, filePath) {
+function getRequestOrigin(req) {
+  const host = (req?.headers?.["x-forwarded-host"] || req?.headers?.host || "").split(",")[0].trim();
+  const proto = (req?.headers?.["x-forwarded-proto"] || "http").split(",")[0].trim();
+  if (!host || host.startsWith("localhost") || host.startsWith("127.0.0.1")) {
+    return null;
+  }
+  return `${proto}://${host}`;
+}
+
+function serveStatic(res, filePath, req) {
   const safePath = path.normalize(filePath);
   if (!safePath.startsWith(PUBLIC_DIR) || !fs.existsSync(safePath) || fs.statSync(safePath).isDirectory()) {
     return false;
@@ -102,6 +111,16 @@ function serveStatic(res, filePath) {
   if ([".html", ".js", ".css"].includes(ext)) {
     headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
     headers["Pragma"] = "no-cache";
+  }
+  if (ext === ".html") {
+    let html = fs.readFileSync(safePath, "utf-8");
+    const liveOrigin = getRequestOrigin(req);
+    if (liveOrigin) {
+      html = html.replace(/https:\/\/ahmedabadholidaytours\.in/g, liveOrigin);
+    }
+    res.writeHead(200, headers);
+    res.end(html);
+    return true;
   }
   res.writeHead(200, headers);
   fs.createReadStream(safePath).pipe(res);
@@ -571,14 +590,14 @@ ${urls
     };
     const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
     if (cleanPageMap[normalizedPath]) {
-      if (serveStatic(res, path.join(PUBLIC_DIR, cleanPageMap[normalizedPath]))) return;
+      if (serveStatic(res, path.join(PUBLIC_DIR, cleanPageMap[normalizedPath]), req)) return;
     }
 
     const candidate = path.join(PUBLIC_DIR, pathname.replace(/^\/+/, ""));
-    if (serveStatic(res, candidate)) return;
+    if (serveStatic(res, candidate, req)) return;
 
     // Fallback to index.html for unknown non-asset paths
-    if (serveStatic(res, path.join(PUBLIC_DIR, "index.html"))) return;
+    if (serveStatic(res, path.join(PUBLIC_DIR, "index.html"), req)) return;
 
     sendText(res, 404, "text/plain; charset=utf-8", "Not Found");
   } catch (err) {
