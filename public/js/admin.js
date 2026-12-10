@@ -35,6 +35,16 @@ function formatINR(num) {
   return "₹" + Number(num || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
+async function parseJsonSafe(res) {
+  const text = await res.text();
+  if (!text || !text.trim()) return { _empty: true };
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { _nonJson: true, rawText: text.slice(0, 120) };
+  }
+}
+
 async function api(url, options = {}) {
   let res;
   try {
@@ -48,14 +58,16 @@ async function api(url, options = {}) {
       }
     });
   } catch {
-    throw new Error("Server unreachable! Please run START_WEBSITE.bat and open http://localhost:5000/admin");
+    throw new Error("Server unreachable! Please run START_WEBSITE.bat or ensure /api Functions are deployed.");
   }
   if (res.status === 401) {
     handleLogout();
     throw new Error("Session expired. Please sign in again.");
   }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Request failed");
+  const data = await parseJsonSafe(res);
+  if (!res.ok || data._empty || data._nonJson) {
+    throw new Error(data.error || `Backend API error (HTTP ${res.status}). Push latest code with functions/api to GitHub.`);
+  }
   return data;
 }
 
@@ -119,6 +131,19 @@ async function loadAllData() {
     "images/pkg-kutch.jpg",
     "images/pkg-gir.jpg"
   ];
+  const existingKvBanner = document.getElementById("kvWarningBanner");
+  if (data.kvMissing) {
+    if (!existingKvBanner) {
+      const b = document.createElement("div");
+      b.id = "kvWarningBanner";
+      b.className = "no-print";
+      b.style.cssText = "background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:0.86rem;font-weight:600;";
+      b.innerHTML = 'Cloudflare Pages temporary mode active: To save invoices &amp; changes permanently across all browsers, add a KV Binding named <code>AHT_DB</code> in Cloudflare Pages → Settings → Bindings.';
+      document.querySelector(".main-area")?.prepend(b);
+    }
+  } else if (existingKvBanner) {
+    existingKvBanner.remove();
+  }
   renderAll();
 }
 
@@ -588,6 +613,30 @@ function buildImagePickerHtml(currentImage, fallbackImage) {
   `;
 }
 
+function compressImageFile(file, maxDim = 960, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => resolve(reader.result);
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function wireImagePicker() {
   const preview = document.getElementById("modalImgPreview");
   const fileInput = document.getElementById("modalImgFileInput");
@@ -606,30 +655,27 @@ function wireImagePicker() {
     }
   });
 
-  fileInput?.addEventListener("change", () => {
+  fileInput?.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
     statusEl.textContent = "Uploading...";
-    const reader = new FileReader();
-    reader.onload = async () => {
-      try {
-        const res = await api("/api/admin/upload-image", {
-          method: "POST",
-          body: JSON.stringify({ filename: file.name, dataUrl: reader.result })
-        });
-        urlInput.value = res.imagePath;
-        preview.src = res.imagePath;
-        if (!adminState.galleryImages.includes(res.imagePath)) {
-          adminState.galleryImages.unshift(res.imagePath);
-        }
-        statusEl.textContent = "Uploaded ✓";
-        showToast("Image uploaded! Click Save to update database.");
-      } catch (err) {
-        statusEl.textContent = "Upload failed";
-        showToast(err.message);
+    try {
+      const compressedDataUrl = await compressImageFile(file);
+      const res = await api("/api/admin/upload-image", {
+        method: "POST",
+        body: JSON.stringify({ filename: file.name, dataUrl: compressedDataUrl })
+      });
+      urlInput.value = res.imagePath;
+      preview.src = resolveImg(res.imagePath);
+      if (!adminState.galleryImages.includes(res.imagePath)) {
+        adminState.galleryImages.unshift(res.imagePath);
       }
-    };
-    reader.readAsDataURL(file);
+      statusEl.textContent = "Uploaded ✓";
+      showToast("Image uploaded! Click Save to update database.");
+    } catch (err) {
+      statusEl.textContent = "Upload failed";
+      showToast(err.message);
+    }
   });
 }
 
@@ -1030,7 +1076,10 @@ function setupEvents() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password })
       });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
+      if (data._empty || data._nonJson) {
+        throw new Error(`API not active on this host (HTTP ${res.status}). Push latest code (with functions/api) to GitHub & redeploy.`);
+      }
       if (!res.ok) throw new Error(data.error || "Login failed");
       adminState.token = data.token;
       localStorage.setItem("aht_admin_token", data.token);
