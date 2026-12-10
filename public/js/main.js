@@ -5,7 +5,7 @@ const state = {
     whatsapp: "919426458161",
     email: "ahmedabadholidaytours@gmail.com",
     instagramUrl: "https://www.instagram.com/ahmedabad_holiday_tours/",
-    facebookUrl: "https://www.facebook.com/ahmedabadholidaytours",
+    facebookUrl: "https://www.facebook.com/share/1AB8avzvY4/",
     address: "Shiromani Complex, Opp. National Expressway 1, Haridarshan Park, C.T.M, Hatkeshwar, Ahmedabad, Gujarat – 380009, India."
   },
   taxis: [],
@@ -196,7 +196,7 @@ function renderFleet() {
         </div>
         <div class="card-footer">
           <button class="btn btn-primary" onclick='openBookingModal(${JSON.stringify({
-            serviceType: "Outstation Cab",
+            serviceType: document.getElementById("qbServiceType")?.value || "Outstation Cab",
             itemName: t.name
           })})'>Book Now</button>
           <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/${state.settings.whatsapp}?text=${encodeURIComponent(
@@ -266,7 +266,7 @@ function renderRoutes() {
       <td><strong style="color:var(--maroon);">${formatINR(r.suvFare)}</strong></td>
       <td>
         <button class="btn btn-gold" style="padding:7px 14px; font-size:0.8rem;" onclick='openBookingModal(${JSON.stringify({
-          serviceType: "Outstation Cab",
+          serviceType: document.getElementById("qbServiceType")?.value || "Outstation Cab",
           itemName: `${r.from} to ${r.to} Cab`,
           pickupCity: r.from,
           dropCity: r.to,
@@ -530,11 +530,80 @@ function initFancyEffects() {
 
   // 3. Interactive Golden Spotlight Hover on All Cards
   document.addEventListener("mousemove", (e) => {
-    const card = e.target?.closest(".card, .feature-card, .info-card");
+    const card = e.target?.closest(".card, .feature-card, .info-card, .pillar-card, .review-card");
     if (!card) return;
     const rect = card.getBoundingClientRect();
     card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
     card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+
+  // 4. Hero Rotating Highlight Text
+  const rotator = document.getElementById("heroRotator");
+  if (rotator) {
+    const phrases = ["Outstation Cabs", "One-Way Drops", "24×7 Airport Taxis", "Dwarka & Kutch Tours"];
+    let idx = 0;
+    setInterval(() => {
+      rotator.classList.add("fade-out");
+      setTimeout(() => {
+        idx = (idx + 1) % phrases.length;
+        rotator.textContent = phrases[idx];
+        rotator.classList.remove("fade-out");
+      }, 360);
+    }, 2800);
+  }
+
+  // 5. Hero Car Switcher Showcase
+  const switcherBtns = document.querySelectorAll("#heroCarSwitcher .car-switch-btn");
+  const showcaseImg = document.getElementById("heroShowcaseImg");
+  const showcaseTitle = document.getElementById("heroShowcaseTitle");
+  const showcaseSub = document.getElementById("heroShowcaseSub");
+  const showcaseBtn = document.getElementById("heroShowcaseBtn");
+  switcherBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switcherBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (showcaseImg) {
+        showcaseImg.classList.add("switching");
+        setTimeout(() => {
+          showcaseImg.src = btn.dataset.img;
+          if (showcaseTitle) showcaseTitle.textContent = btn.dataset.title;
+          if (showcaseSub) showcaseSub.textContent = btn.dataset.sub;
+          if (showcaseBtn) {
+            showcaseBtn.textContent = btn.dataset.rate;
+            showcaseBtn.onclick = () => openBookingModal({ serviceType: "Outstation Cab", itemName: btn.dataset.name });
+          }
+          showcaseImg.classList.remove("switching");
+        }, 200);
+      }
+    });
+  });
+
+  // 6. Tabbed Quick Booking Strip
+  document.querySelectorAll("#qbTabs .qb-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#qbTabs .qb-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const svcInput = document.getElementById("qbServiceType");
+      const dropInput = document.getElementById("qbDrop");
+      if (svcInput) svcInput.value = tab.dataset.service || "Outstation Cab";
+      if (dropInput && tab.dataset.dropPh) dropInput.placeholder = tab.dataset.dropPh;
+    });
+  });
+
+  // 7. Animated Number Counters
+  document.querySelectorAll("[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count) || 0;
+    const suffix = el.dataset.suffix || "";
+    const duration = 1200;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val.toLocaleString("en-IN") + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   });
 }
 
@@ -650,7 +719,7 @@ function setupInteractions() {
       pickupCity: document.getElementById("qbPickup").value,
       dropCity: document.getElementById("qbDrop").value,
       itemName: document.getElementById("qbVehicle").value,
-      serviceType: "Outstation Cab"
+      serviceType: document.getElementById("qbServiceType")?.value || "Outstation Cab"
     };
     try {
       const created = await submitBooking(payload);

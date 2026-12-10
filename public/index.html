@@ -38,8 +38,8 @@
         "telephone": "+91-9426458161",
         "email": "ahmedabadholidaytours@gmail.com",
         "url": "https://www.ahmedabadholidaytours.com",
-        "image": "images/hero-car.jpg",
-        "logo": "images/logo.jpg",
+        "image": "https://www.ahmedabadholidaytours.com/images/logo.jpg",
+        "logo": "https://www.ahmedabadholidaytours.com/images/logo.jpg",
         "priceRange": "₹11/km - ₹35/km",
         "address": {
           "@type": "PostalAddress",
@@ -57,7 +57,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/styles.css?v=8" />
 </head>
 <body data-page="home">
   <!-- Fancy Road-Track Preloader -->
@@ -160,7 +160,7 @@
   </div>
 
   <main id="top">
-    <!-- HERO SECTION WITH CAR SHOWCASE & EFFECTS -->
+    <!-- FANCY LUXURY HERO SECTION -->
     <section class="hero">
       <div class="hero-bg-grid"></div>
       <div class="hero-orb hero-orb-1"></div>
@@ -175,13 +175,15 @@
         <div>
           <div class="hero-pill">
             <span class="pulse-dot"></span>
-            All Gujarat Cab Service • Airport Pick &amp; Drop • 24×7 Live
+            All Gujarat Cab Service • Direct Expressway 1 Dispatch • 24×7
           </div>
           <h1>
-            Trusted <span class="text-gold">Gujarat Cab &amp; Holiday Tour</span> Partner From Ahmedabad
+            Premium Gujarat <br />
+            <span class="hero-rotator" id="heroRotator">Outstation Cabs</span> <br />
+            From Ahmedabad
           </h1>
           <p class="hero-sub">
-            Clean, chauffeur-driven Sedans, Toyota Innova Crysta, Hycross &amp; Tempo Travellers starting at <strong>₹11/km</strong>. Serving Ahmedabad, Dwarka, Somnath, Statue of Unity, Kutch, Gir, Surat, Vadodara &amp; all of Gujarat.
+            Chauffeur-driven Swift Dzire, Ertiga, Toyota Innova Crysta, Hycross &amp; Tempo Travellers starting at <strong>₹11/km</strong>. Serving Dwarka, Somnath, Statue of Unity, Kutch, Gir, Surat &amp; all 33 districts of Gujarat.
           </p>
           <div class="hero-cta-row">
             <button class="btn btn-gold" onclick="openBookingModal()">Book Cab / Tour Now</button>
@@ -193,12 +195,12 @@
 
           <div class="hero-trust-strip">
             <div class="trust-item">
-              <strong>15,000+</strong>
+              <strong data-count="15000" data-suffix="+">15,000+</strong>
               <span>Safe Gujarat Trips</span>
             </div>
             <div class="trust-item">
-              <strong>33 Districts</strong>
-              <span>All Gujarat Coverage</span>
+              <strong data-count="33" data-suffix=" Districts">33 Districts</strong>
+              <span>All Gujarat Network</span>
             </div>
             <div class="trust-item">
               <strong>4.9 ★</strong>
@@ -207,10 +209,10 @@
           </div>
         </div>
 
-        <!-- Interactive 3D Car Showcase -->
+        <!-- Interactive 3D Car Showcase + Live Vehicle Switcher -->
         <div class="hero-car-stage">
           <div class="floating-badge floating-badge-top">
-            ⚡ Starts ₹11/Km • No Hidden Charges
+            ⚡ Starts ₹11/Km • Transparent Billing
           </div>
           <div class="floating-badge floating-badge-left">
             🛡️ Verified Chauffeurs • GPS Live
@@ -219,6 +221,7 @@
           <div class="car-spotlight" id="heroCarCard">
             <div class="car-frame">
               <img
+                id="heroShowcaseImg"
                 src="images/hero-car.jpg"
                 alt="Toyota Innova Crysta luxury cab for All Gujarat tours by Ahmedabad Holiday Tours"
                 class="hero-car-img"
@@ -226,25 +229,38 @@
               <div class="car-glow-overlay"></div>
               <div class="car-caption-bar">
                 <div>
-                  <strong>Toyota Innova Crysta &amp; Luxury Fleet</strong>
-                  <span>Ahmedabad Airport • Outstation • Corporate • Pilgrimage</span>
+                  <strong id="heroShowcaseTitle">Toyota Innova Crysta (7+1)</strong>
+                  <span id="heroShowcaseSub">Highway King • Captain Seats • Dual AC</span>
                 </div>
-                <button class="btn btn-gold" style="padding:8px 14px; font-size:0.8rem;" onclick="openBookingModal({ serviceType: 'Outstation Cab', itemName: 'Toyota Innova Crysta' })">
+                <button id="heroShowcaseBtn" class="btn btn-gold" style="padding:8px 14px; font-size:0.8rem;" onclick="openBookingModal({ serviceType: 'Outstation Cab', itemName: 'Toyota Innova Crysta' })">
                   Book ₹18/km
                 </button>
               </div>
             </div>
+          </div>
+
+          <div class="car-switcher" id="heroCarSwitcher">
+            <button type="button" class="car-switch-btn active" data-img="images/hero-car.jpg" data-title="Toyota Innova Crysta (7+1)" data-sub="Highway King • Captain Seats • Dual AC" data-rate="Book ₹18/km" data-name="Toyota Innova Crysta">Innova Crysta</button>
+            <button type="button" class="car-switch-btn" data-img="images/fleet-sedan.jpg" data-title="Maruti Swift Dzire (4+1)" data-sub="Airport &amp; One-Way • Chilled AC" data-rate="Book ₹11/km" data-name="Maruti Suzuki Swift Dzire">Swift Dzire</button>
+            <button type="button" class="car-switch-btn" data-img="images/fleet-tempo.jpg" data-title="17-Seater Tempo Traveller" data-sub="Group &amp; Family Coach • Pushback Seats" data-rate="Book ₹25/km" data-name="17-Seater Tempo Traveller">Tempo Traveller</button>
           </div>
           <div class="hero-road-strip" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Instant Booking Strip -->
+    <!-- Tabbed Glassmorphic Quick Booking Bar -->
     <section class="quick-book-wrap" aria-label="Quick Cab Booking Form">
       <div class="container">
         <div class="quick-book-card">
+          <div class="qb-tabs" id="qbTabs">
+            <button type="button" class="qb-tab active" data-service="Outstation Cab" data-drop-ph="Dwarka, Somnath, Kevadia...">Outstation Round Trip</button>
+            <button type="button" class="qb-tab" data-service="One-Way Drop" data-drop-ph="Vadodara, Surat, Rajkot...">One-Way Drop</button>
+            <button type="button" class="qb-tab" data-service="Airport Transfer" data-drop-ph="Ahmedabad Airport T1 / T2...">Airport Pick &amp; Drop</button>
+            <button type="button" class="qb-tab" data-service="Tour Package" data-drop-ph="Dwarka-Somnath / Kutch / Gir...">Gujarat Tour Package</button>
+          </div>
           <form id="quickBookForm" class="quick-book-form">
+            <input type="hidden" id="qbServiceType" value="Outstation Cab" />
             <div class="field">
               <label for="qbName">Your Name</label>
               <input id="qbName" type="text" placeholder="e.g. Amit Patel" required />
@@ -259,14 +275,14 @@
             </div>
             <div class="field">
               <label for="qbDrop">Drop / Tour Destination</label>
-              <input id="qbDrop" type="text" placeholder="Dwarka, Kevadia, Airport..." required />
+              <input id="qbDrop" type="text" placeholder="Dwarka, Somnath, Kevadia..." required />
             </div>
             <div class="field">
               <label for="qbVehicle">Preferred Cab / Package</label>
               <select id="qbVehicle">
                 <option value="Maruti Suzuki Swift Dzire">Swift Dzire (₹11/km)</option>
                 <option value="Maruti Suzuki Ertiga">Ertiga 7-Seater (₹14/km)</option>
-                <option value="Toyota Innova Crysta">Innova Crysta (₹18/km)</option>
+                <option value="Toyota Innova Crysta" selected>Innova Crysta (₹18/km)</option>
                 <option value="Toyota Innova Hycross">Innova Hycross (₹22/km)</option>
                 <option value="17-Seater Tempo Traveller">Tempo Traveller (₹25/km)</option>
                 <option value="Custom Gujarat Tour Package">Custom Tour Package</option>
@@ -299,30 +315,71 @@
       </div>
     </div>
 
-    <!-- FEATURED TAXIS PREVIEW -->
+    <!-- 4 SERVICE PILLARS BENTO -->
     <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">All Gujarat Mobility</span>
+          <h2>One Brand For Every Journey Across Gujarat</h2>
+          <p>From 20-minute airport pickups to 7-day Gujarat family tours — experience punctual dispatch from our C.T.M / National Expressway 1 hub.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card" data-reveal="left">
+            <span class="pillar-tag">₹11/Km Onwards</span>
+            <h3>One-Way City Drops</h3>
+            <p>Pay single-side fares from Ahmedabad to Vadodara, Surat, Rajkot, Bhavnagar, or Anand with zero return fare.</p>
+            <a href="routes.html" class="pillar-link">Check One-Way Fares →</a>
+          </article>
+
+          <article class="pillar-card" data-reveal="zoom">
+            <span class="pillar-tag">24×7 Flight Tracked</span>
+            <h3>Ahmedabad Airport Cabs</h3>
+            <p>Zero-surge pickups &amp; drops at Terminal 1 &amp; Terminal 2 with instant driver contact before landing.</p>
+            <a href="taxis.html" class="pillar-link">View Airport Fleet →</a>
+          </article>
+
+          <article class="pillar-card" data-reveal="zoom">
+            <span class="pillar-tag">Family &amp; NRI Choice</span>
+            <h3>Gujarat Tour Packages</h3>
+            <p>All-inclusive private car &amp; hotel tours covering Dwarka, Somnath, Statue of Unity, Kutch &amp; Gir.</p>
+            <a href="packages.html" class="pillar-link">Explore Packages →</a>
+          </article>
+
+          <article class="pillar-card" data-reveal="right">
+            <span class="pillar-tag">GST Billing Ready</span>
+            <h3>Corporate &amp; Group Vans</h3>
+            <p>Innova Hycross, 17-Seater Tempo Traveller &amp; Force Urbania coaches with official GST corporate invoices.</p>
+            <a href="contact.html" class="pillar-link">Request Corporate Quote →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED TAXIS PREVIEW -->
+    <section class="section section-white">
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Sanitized AC Fleet</span>
           <h2>Popular Taxis &amp; Outstation Cabs</h2>
-          <p>From economical Swift Dzire sedans to luxury Innova Crysta &amp; Tempo Travellers — ready 24×7 across Ahmedabad and all Gujarat.</p>
+          <p>Choose from spotless sedans, 7-seater family MPVs, and luxury group vans — maintained to highway-ready standards.</p>
         </div>
 
         <div class="cards-grid" id="fleetGrid" data-limit="3"></div>
 
         <div style="text-align:center; margin-top:32px;" data-reveal>
-          <a href="taxis.html" class="btn btn-primary">View All Taxis &amp; Rates →</a>
+          <a href="taxis.html" class="btn btn-primary">View All 7 Vehicles &amp; Rates →</a>
         </div>
       </div>
     </section>
 
     <!-- FEATURED GUJARAT PACKAGES PREVIEW -->
-    <section class="section section-white">
+    <section class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Curated Holidays</span>
           <h2>Signature Gujarat Tour Packages</h2>
-          <p>All-inclusive private car &amp; hotel tours starting from Ahmedabad across Saurashtra, Kutch, Statue of Unity, and Gir.</p>
+          <p>Tailored private family and senior-citizen itineraries starting directly from Ahmedabad.</p>
         </div>
 
         <div class="cards-grid" id="packagesGrid" data-limit="3"></div>
@@ -333,51 +390,77 @@
       </div>
     </section>
 
-    <!-- WHY CHOOSE US -->
+    <!-- 3-STEP ANIMATED BOOKING TIMELINE -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Simple 3-Step Booking</span>
+          <h2>Confirm Your Cab in Under 60 Seconds</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card" data-reveal="left">
+            <div class="step-num">01</div>
+            <h3>Pick Route or Package</h3>
+            <p style="color:var(--muted); margin:0; font-size:0.92rem;">Choose your vehicle, route, or tour package online or call <strong>9426458161</strong> directly.</p>
+          </div>
+          <div class="step-card" data-reveal="zoom">
+            <div class="step-num">02</div>
+            <h3>Instant Transparent Quote</h3>
+            <p style="color:var(--muted); margin:0; font-size:0.92rem;">Get clear per-km / fixed pricing plus driver &amp; vehicle details right on WhatsApp.</p>
+          </div>
+          <div class="step-card" data-reveal="right">
+            <div class="step-num">03</div>
+            <h3>Enjoy Safe Gujarat Travel</h3>
+            <p style="color:var(--muted); margin:0; font-size:0.92rem;">Punctual doorstep pickup with sanitized AC cabins, verified drivers &amp; GST billing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED TRAVELER REVIEWS -->
     <section class="section">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">Why Travelers Trust Us</span>
-          <h2>The Ahmedabad Holiday Tours Promise</h2>
+          <span class="eyebrow">4.9 ★ Rated Across Gujarat</span>
+          <h2>What Families &amp; Corporate Guests Say</h2>
         </div>
 
-        <div class="features-grid" data-reveal>
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <h3>On-Time 24×7 Dispatch</h3>
-            <p style="color:var(--muted); margin:0; font-size:0.92rem;">Live flight tracking at Ahmedabad Airport and punctual doorstep pickups from C.T.M, Expressway 1, SG Highway, and across Gujarat.</p>
+        <div class="reviews-grid">
+          <article class="review-card" data-reveal="left">
+            <div class="review-stars">★★★★★</div>
+            <p style="margin:0 0 12px; color:var(--ink); font-size:0.93rem;">"Booked an Innova Crysta from Ahmedabad Airport for our 5-day Dwarka–Somnath family yatra. Driver was super polite, punctual, and knew every temple timing."</p>
+            <strong style="color:var(--maroon);">Rajeshbhai Patel</strong>
+            <span style="display:block; font-size:0.8rem; color:var(--muted);">Satellite, Ahmedabad • Dwarka Tour</span>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Verified Gujarat Chauffeurs</h3>
-            <p style="color:var(--muted); margin:0; font-size:0.92rem;">Polite, multilingual drivers (Gujarati, Hindi, English) experienced in pilgrimage circuits, highways, and family travel.</p>
+          <article class="review-card" data-reveal="zoom">
+            <div class="review-stars">★★★★★</div>
+            <p style="margin:0 0 12px; color:var(--ink); font-size:0.93rem;">"Best cab service near C.T.M Expressway 1! Clean Swift Dzire for our Ahmedabad to Statue of Unity &amp; Vadodara trips with transparent GST billing."</p>
+            <strong style="color:var(--maroon);">Meera Shah</strong>
+            <span style="display:block; font-size:0.8rem; color:var(--muted);">NRI Family Guest • Kevadia Tour</span>
           </article>
 
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            </div>
-            <h3>GST Billing &amp; Transparent Rates</h3>
-            <p style="color:var(--muted); margin:0; font-size:0.92rem;">Upfront per-km rates, official GST invoices for corporate travelers, and zero hidden last-minute surprises.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </div>
-            <h3>All 33 Gujarat Districts</h3>
-            <p style="color:var(--muted); margin:0; font-size:0.92rem;">One-way drops, round trips, wedding cars, and group coaches connecting every city and tourist spot in Gujarat.</p>
+          <article class="review-card" data-reveal="right">
+            <div class="review-stars">★★★★★</div>
+            <p style="margin:0 0 12px; color:var(--ink); font-size:0.93rem;">"Hired a 17-Seater Tempo Traveller for 14 family members to White Rann of Kutch. Spacious pushback seats, zero hidden charges, and smooth driving."</p>
+            <strong style="color:var(--maroon);">Kiranbhai Desai</strong>
+            <span style="display:block; font-size:0.8rem; color:var(--muted);">Maninagar, Ahmedabad • Rann Utsav</span>
           </article>
         </div>
 
-        <div style="text-align:center; margin-top:34px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;" data-reveal>
-          <a href="routes.html" class="btn btn-outline">Calculate Cab Fare &amp; View Routes →</a>
-          <a href="about.html" class="btn btn-primary">Read About Us</a>
+        <!-- Royal Bottom CTA Banner -->
+        <div class="cta-banner" style="margin-top:52px;" data-reveal="zoom">
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">24×7 Dispatch Ready</span>
+            <h2 style="margin:0 0 8px; color:#fff; font-size:clamp(1.5rem, 2.8vw, 2.2rem);">Planning a Cab Ride or Gujarat Holiday?</h2>
+            <p style="margin:0; color:#f1e3d8; max-width:560px;">Call or WhatsApp <strong>9426458161</strong> right now for immediate cab availability, package quotes, or GST corporate accounts.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="tel:9426458161" class="btn btn-gold">📞 Call 9426458161</a>
+            <a href="https://wa.me/919426458161" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp Now</a>
+            <a href="routes.html" class="btn btn-glass">Fare Calculator →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -509,6 +592,6 @@
     <div class="modal-card" id="itineraryModalBody"></div>
   </div>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

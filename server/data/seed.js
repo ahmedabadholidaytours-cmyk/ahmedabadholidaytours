@@ -7,7 +7,7 @@ export const initialSeed = {
     "email": "ahmedabadholidaytours@gmail.com",
     "website": "https://www.ahmedabadholidaytours.com",
     "instagramUrl": "https://www.instagram.com/ahmedabad_holiday_tours/",
-    "facebookUrl": "https://www.facebook.com/ahmedabadholidaytours",
+    "facebookUrl": "https://www.facebook.com/share/1AB8avzvY4/",
     "address": "Shiromani Complex, Opp. National Expressway 1, Haridarshan Park, C.T.M, Hatkeshwar, Ahmedabad, Gujarat – 380009, India.",
     "gstNumber": "24AABCA9426F1Z5",
     "panNumber": "AABCA9426F",

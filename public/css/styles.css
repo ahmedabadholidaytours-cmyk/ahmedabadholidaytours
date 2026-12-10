@@ -1890,3 +1890,293 @@ a {
   0% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(0.15); }
 }
+
+
+/* =========================================================
+   FANCY HOME PAGE TRANSITIONS & LUXURY SECTIONS
+   ========================================================= */
+.hero-rotator {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 10px;
+  background: rgba(245, 183, 59, 0.14);
+  border: 1px solid rgba(245, 183, 59, 0.35);
+  color: var(--gold-bright);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.hero-rotator.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.car-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.car-switch-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(245, 183, 59, 0.32);
+  color: #f6e7dc;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.car-switch-btn:hover {
+  background: rgba(245, 183, 59, 0.22);
+  transform: translateY(-2px);
+}
+
+.car-switch-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--maroon-dark);
+  border-color: var(--gold-bright);
+  box-shadow: 0 6px 18px rgba(245, 183, 59, 0.4);
+}
+
+.hero-car-img.switching {
+  opacity: 0.25;
+  transform: scale(0.96);
+  filter: blur(4px);
+}
+
+/* Tabbed Quick Booking Bar */
+.qb-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.qb-tab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.qb-tab:hover {
+  border-color: var(--maroon);
+  color: var(--maroon);
+}
+
+.qb-tab.active {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+  box-shadow: 0 6px 16px rgba(91, 20, 44, 0.25);
+}
+
+/* 4-Column Service Pillars Bento */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.pillar-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--maroon), var(--gold-bright));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold);
+}
+
+.pillar-card:hover::after {
+  transform: scaleX(1);
+}
+
+.pillar-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--maroon);
+  background: var(--gold-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.pillar-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+  color: var(--maroon-dark);
+}
+
+.pillar-card p {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.pillar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--maroon);
+  transition: gap 0.25s ease;
+}
+
+.pillar-card:hover .pillar-link {
+  gap: 10px;
+  color: var(--gold);
+}
+
+/* 3-Step Animated Journey Timeline */
+.steps-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.step-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+
+.step-num {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-mid));
+  color: var(--gold-bright);
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 8px 20px rgba(91, 20, 44, 0.28);
+  transition: transform 0.35s ease;
+}
+
+.step-card:hover .step-num {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+/* Testimonials */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.review-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.review-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+}
+
+.review-stars {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* Royal CTA Banner */
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at top right, #7b1e3a 0%, #3a0919 52%, #1a040b 100%);
+  color: #fff;
+  border-radius: 28px;
+  padding: 46px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Directional Scroll Transitions */
+[data-reveal="left"] { transform: translateX(-34px); }
+[data-reveal="right"] { transform: translateX(34px); }
+[data-reveal="zoom"] { transform: scale(0.93); }
+[data-reveal="left"].revealed,
+[data-reveal="right"].revealed,
+[data-reveal="zoom"].revealed {
+  transform: none;
+}
+
+@media (max-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps-grid,
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-banner {
+    padding: 28px 20px;
+  }
+}
