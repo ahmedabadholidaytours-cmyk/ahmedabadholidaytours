@@ -57,9 +57,32 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body data-page="home">
+  <!-- Fancy Road-Track Preloader -->
+  <div id="pagePreloader" class="page-preloader" aria-hidden="true">
+    <div class="preloader-logo-ring">
+      <img src="images/logo.jpg" alt="Ahmedabad Holiday Tours" />
+    </div>
+    <div class="preloader-brand">
+      <strong>Ahmedabad Holiday Tours</strong>
+      <span>All Gujarat Cab &amp; Holiday Tour Services</span>
+    </div>
+    <div class="road-track">
+      <div class="road-dashes"></div>
+      <div class="road-car-runner">
+        <svg width="56" height="28" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 20L14 10C15.5 7.6 18 6 21 6H38C41.5 6 44.5 7.8 46.5 10.5L53 13C56.5 14 59 16.8 59 20.5V23H6V21.5C6 20.7 6.8 20 8 20Z" fill="#F5B73B" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M18 9H36L42 13H15L18 9Z" fill="#2C0714"/>
+          <circle cx="17" cy="24" r="5" fill="#1E1815" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="47" cy="24" r="5" fill="#1E1815" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+        <div class="road-headlight"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Top Info Bar -->
@@ -212,6 +235,7 @@
               </div>
             </div>
           </div>
+          <div class="hero-road-strip" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -485,6 +509,6 @@
     <div class="modal-card" id="itineraryModalBody"></div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

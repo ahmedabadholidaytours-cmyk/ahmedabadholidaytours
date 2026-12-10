@@ -5,7 +5,7 @@ const state = {
     whatsapp: "919426458161",
     email: "ahmedabadholidaytours@gmail.com",
     instagramUrl: "https://www.instagram.com/ahmedabad_holiday_tours/",
-    facebookUrl: "https://facebook.com/ahmedabadholidaytours",
+    facebookUrl: "https://www.facebook.com/ahmedabadholidaytours",
     address: "Shiromani Complex, Opp. National Expressway 1, Haridarshan Park, C.T.M, Hatkeshwar, Ahmedabad, Gujarat – 380009, India."
   },
   taxis: [],
@@ -94,12 +94,32 @@ function syncBrandInfo() {
   // Dynamic Instagram & Facebook links from Admin Settings
   const igUrl = (s.instagramUrl || "").trim();
   const fbUrl = (s.facebookUrl || "").trim();
+  document.querySelectorAll("[data-brand-insta]").forEach((el) => {
+    if (igUrl) {
+      el.href = igUrl;
+      el.style.display = "";
+    } else {
+      el.style.display = "none";
+    }
+  });
+  document.querySelectorAll("[data-brand-fb]").forEach((el) => {
+    if (fbUrl) {
+      el.href = fbUrl;
+      el.style.display = "";
+    } else {
+      el.style.display = "none";
+    }
+  });
+
+  const igSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>`;
+  const fbSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`;
+
   const socialLinksHtml = [
     igUrl
-      ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.12);color:#fff;font-size:0.82rem;font-weight:700;border:1px solid rgba(245,183,59,0.35);">Instagram</a>`
+      ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,0.12);color:#fff;font-size:0.82rem;font-weight:700;border:1px solid rgba(245,183,59,0.45);">${igSvg} Instagram</a>`
       : "",
     fbUrl
-      ? `<a href="${escapeHtml(fbUrl)}" target="_blank" rel="noopener" aria-label="Facebook" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.12);color:#fff;font-size:0.82rem;font-weight:700;border:1px solid rgba(245,183,59,0.35);">Facebook</a>`
+      ? `<a href="${escapeHtml(fbUrl)}" target="_blank" rel="noopener" aria-label="Facebook" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(24,119,242,0.28);color:#fff;font-size:0.82rem;font-weight:700;border:1px solid rgba(245,183,59,0.45);">${fbSvg} Facebook</a>`
       : ""
   ]
     .filter(Boolean)
@@ -446,7 +466,80 @@ async function submitBooking(payload) {
   }
 }
 
+function initFancyEffects() {
+  // 1. Preloader Intro (Logo + Car Driving on Track)
+  const preloader = document.getElementById("pagePreloader");
+  if (preloader) {
+    const hidePreloader = () => {
+      preloader.classList.add("done");
+      setTimeout(() => preloader.remove(), 650);
+    };
+    setTimeout(hidePreloader, 1150);
+  }
+
+  // 2. Car Cursor Follower & Golden Route Trail (Desktop mouse only)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const carEl = document.createElement("div");
+    carEl.id = "carCursor";
+    carEl.className = "car-cursor";
+    carEl.innerHTML = `
+      <svg width="24" height="14" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 20L14 10C15.5 7.6 18 6 21 6H38C41.5 6 44.5 7.8 46.5 10.5L53 13C56.5 14 59 16.8 59 20.5V23H6V21.5C6 20.7 6.8 20 8 20Z" fill="#5B142C" stroke="#F5B73B" stroke-width="2.5"/>
+        <path d="M18 9H36L42 13H15L18 9Z" fill="#F5B73B"/>
+        <circle cx="17" cy="24" r="5" fill="#1E1815" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="47" cy="24" r="5" fill="#1E1815" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>
+    `;
+    document.body.appendChild(carEl);
+
+    let targetX = -100, targetY = -100;
+    let curX = -100, curY = -100;
+    let lastSparkAt = 0;
+    let tilt = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      const dx = e.clientX - targetX;
+      targetX = e.clientX;
+      targetY = e.clientY;
+      tilt = Math.max(-18, Math.min(18, dx * 0.7));
+
+      const now = performance.now();
+      if (now - lastSparkAt > 48) {
+        lastSparkAt = now;
+        const spark = document.createElement("span");
+        spark.className = "cursor-spark";
+        spark.style.left = `${e.clientX + 20}px`;
+        spark.style.top = `${e.clientY + 22}px`;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 550);
+      }
+
+      const overInteractive = e.target?.closest("a, button, .card, .feature-card, .info-card, .filter-pill");
+      carEl.classList.toggle("hovering", Boolean(overInteractive));
+    });
+
+    const animateCursor = () => {
+      curX += (targetX + 22 - curX) * 0.22;
+      curY += (targetY + 22 - curY) * 0.22;
+      tilt *= 0.9;
+      carEl.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg)`;
+      requestAnimationFrame(animateCursor);
+    };
+    requestAnimationFrame(animateCursor);
+  }
+
+  // 3. Interactive Golden Spotlight Hover on All Cards
+  document.addEventListener("mousemove", (e) => {
+    const card = e.target?.closest(".card, .feature-card, .info-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+}
+
 function setupInteractions() {
+  initFancyEffects();
   // Navbar scroll shadow
   const navbar = document.getElementById("navbar");
   window.addEventListener("scroll", () => {
