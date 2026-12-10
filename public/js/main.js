@@ -171,12 +171,24 @@ function renderFleet() {
 
   grid.innerHTML = list
     .map(
-      (t) => `
-    <article class="card">
+      (t, idx) => `
+    <article class="card cab-card" data-reveal="zoom" style="--reveal-delay:${(idx % 3) * 110}ms;">
+      <div class="cab-shine"></div>
       <div class="card-media">
         <img src="${escapeHtml(resolveImg(t.image, "images/fleet-sedan.jpg"))}" alt="${escapeHtml(t.name)} taxi in Ahmedabad Gujarat" loading="lazy" />
         <span class="card-badge">${escapeHtml(t.badge || t.category)}</span>
         <span class="card-price-tag">₹${Number(t.ratePerKm)}/km</span>
+        <div class="cab-hover-road" aria-hidden="true">
+          <span class="cab-hover-car">
+            <svg width="36" height="18" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 20L14 10C15.5 7.6 18 6 21 6H38C41.5 6 44.5 7.8 46.5 10.5L53 13C56.5 14 59 16.8 59 20.5V23H6V21.5C6 20.7 6.8 20 8 20Z" fill="#F5B73B" stroke="#FFFFFF" stroke-width="1.8"/>
+              <path d="M18 9H36L42 13H15L18 9Z" fill="#2C0714"/>
+              <circle cx="17" cy="24" r="5" fill="#1E1815" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="47" cy="24" r="5" fill="#1E1815" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="cab-hover-label">Ready 24×7 • Instant Dispatch</span>
+        </div>
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -196,7 +208,7 @@ function renderFleet() {
         </div>
         <div class="card-footer">
           <button class="btn btn-primary" onclick='openBookingModal(${JSON.stringify({
-            serviceType: document.getElementById("qbServiceType")?.value || "Outstation Cab",
+            serviceType: "Outstation Cab",
             itemName: t.name
           })})'>Book Now</button>
           <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/${state.settings.whatsapp}?text=${encodeURIComponent(
@@ -207,6 +219,7 @@ function renderFleet() {
     </article>`
     )
     .join("");
+  observeReveals(grid);
 }
 
 function renderPackages() {
@@ -222,8 +235,8 @@ function renderPackages() {
 
   grid.innerHTML = list
     .map(
-      (p) => `
-    <article class="card">
+      (p, idx) => `
+    <article class="card" data-reveal="zoom" style="--reveal-delay:${(idx % 3) * 110}ms;">
       <div class="card-media">
         <img src="${escapeHtml(resolveImg(p.image, "images/pkg-dwarka.jpg"))}" alt="${escapeHtml(p.title)}" loading="lazy" />
         <span class="card-badge">${escapeHtml(p.duration)}</span>
@@ -251,6 +264,7 @@ function renderPackages() {
     </article>`
     )
     .join("");
+  observeReveals(grid);
 }
 
 function renderRoutes() {
@@ -607,8 +621,51 @@ function initFancyEffects() {
   });
 }
 
+let scrollObserver = null;
+
+function observeReveals(scope = document) {
+  const targets = scope.querySelectorAll("[data-reveal]:not(.revealed)");
+  if (!targets.length) return;
+
+  if (!scrollObserver) {
+    scrollObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            scrollObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -45px 0px" }
+    );
+  }
+
+  targets.forEach((el) => scrollObserver.observe(el));
+}
+
+function initScrollProgress() {
+  let bar = document.getElementById("scrollProgressBar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "scrollProgressBar";
+    bar.className = "scroll-progress-bar";
+    document.body.appendChild(bar);
+  }
+  const update = () => {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    bar.style.width = `${pct.toFixed(1)}%`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 function setupInteractions() {
   initFancyEffects();
+  initScrollProgress();
+  observeReveals(document);
   // Navbar scroll shadow
   const navbar = document.getElementById("navbar");
   window.addEventListener("scroll", () => {
@@ -696,19 +753,8 @@ function setupInteractions() {
     });
   });
 
-  // Scroll Reveal Observer
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("revealed");
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+  // Scroll Reveal Observer handled by observeReveals()
+  observeReveals(document);
 
   // Quick Book Form
   document.getElementById("quickBookForm")?.addEventListener("submit", async (e) => {
@@ -952,8 +998,8 @@ function renderBlog(category = "All") {
   const list = cardsSource.filter((b) => category === "All" || b.category === category);
   grid.innerHTML = list
     .map(
-      (b) => `
-    <article class="card">
+      (b, idx) => `
+    <article class="card" data-reveal="zoom" style="--reveal-delay:${(idx % 3) * 110}ms;">
       <div class="card-media">
         <img src="${escapeHtml(resolveImg(b.image, "images/pkg-dwarka.jpg"))}" alt="${escapeHtml(b.title)}" loading="lazy" />
         <span class="card-badge">${escapeHtml(b.category)}</span>
@@ -976,6 +1022,7 @@ function renderBlog(category = "All") {
     </article>`
     )
     .join("");
+  observeReveals(grid);
 }
 
 window.openBlogPost = function (id) {
