@@ -1,6 +1,7 @@
 import { initialSeed } from "../../server/data/seed.js";
 
 const DB_KEY = "aht_database_v1";
+const ROUTES_SEED_VERSION = 2;
 const DEFAULT_SECRET = "ahmedabad-holiday-tours-9426458161";
 
 // Ephemeral fallback when AHT_DB KV namespace is not yet bound
@@ -14,13 +15,23 @@ async function readDb(env) {
   if (env && env.AHT_DB) {
     const raw = await env.AHT_DB.get(DB_KEY);
     if (raw) {
-      return { db: JSON.parse(raw), kvMissing: false };
+      const db = JSON.parse(raw);
+      if (db.routesVersion !== ROUTES_SEED_VERSION) {
+        db.routes = cloneSeed().routes;
+        db.routesVersion = ROUTES_SEED_VERSION;
+        await env.AHT_DB.put(DB_KEY, JSON.stringify(db));
+      }
+      return { db, kvMissing: false };
     }
     const seeded = cloneSeed();
+    seeded.routesVersion = ROUTES_SEED_VERSION;
     await env.AHT_DB.put(DB_KEY, JSON.stringify(seeded));
     return { db: seeded, kvMissing: false };
   }
-  if (!memoryDb) memoryDb = cloneSeed();
+  if (!memoryDb) {
+    memoryDb = cloneSeed();
+    memoryDb.routesVersion = ROUTES_SEED_VERSION;
+  }
   return { db: memoryDb, kvMissing: true };
 }
 

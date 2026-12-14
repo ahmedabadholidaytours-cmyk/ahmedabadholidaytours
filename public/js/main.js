@@ -38,14 +38,16 @@ const FALLBACK_PUBLIC_DATA = {
     { id: "pkg-gir", title: "Gir National Park Lion Safari & Somnath", region: "Saurashtra Wildlife", duration: "3 Days / 2 Nights", price: 9800, priceUnit: "per person", vehicleIncluded: "AC Sedan / SUV", image: "images/pkg-gir.jpg", rating: 4.9, highlights: ["Gir Gypsy Safari", "Asiatic Lion Spotting", "Somnath Evening Aarti"], inclusions: ["Private AC Taxi", "Jungle Resort Stay", "All Meals at Resort"], itinerary: ["Day 1: Ahmedabad to Sasan Gir.", "Day 2: Morning Lion Safari & Somnath.", "Day 3: Junagadh Uparkot & Return."], description: "Thrilling wildlife and spiritual combo tour from Ahmedabad to Sasan Gir — the only home of Asiatic Lions — paired with Somnath." }
   ],
   routes: [
-    { from: "Ahmedabad", to: "Vadodara", distanceKm: 112, duration: "2 hrs 10 mins", sedanFare: 1650, suvFare: 2450 },
-    { from: "Ahmedabad", to: "Surat", distanceKm: 265, duration: "4 hrs 45 mins", sedanFare: 3200, suvFare: 4600 },
-    { from: "Ahmedabad", to: "Rajkot", distanceKm: 216, duration: "4 hrs", sedanFare: 2800, suvFare: 3900 },
-    { from: "Ahmedabad", to: "Statue of Unity (Kevadia)", distanceKm: 200, duration: "3 hrs 30 mins", sedanFare: 2750, suvFare: 3800 },
-    { from: "Ahmedabad", to: "Dwarka", distanceKm: 440, duration: "8 hrs", sedanFare: 5400, suvFare: 7500 },
-    { from: "Ahmedabad", to: "Somnath", distanceKm: 410, duration: "7 hrs 30 mins", sedanFare: 5100, suvFare: 7100 },
-    { from: "Ahmedabad", to: "Bhuj / Rann of Kutch", distanceKm: 340, duration: "6 hrs 30 mins", sedanFare: 4300, suvFare: 6000 },
-    { from: "Ahmedabad", to: "Mount Abu / Udaipur", distanceKm: 245, duration: "4 hrs 30 mins", sedanFare: 3100, suvFare: 4400 }
+    { from: "Ahmedabad", to: "Bhavnagar", distanceKm: 170, duration: "3 hrs 30 mins", sedanFare: 2399, suvFare: 2799 },
+    { from: "Ahmedabad", to: "Rajkot", distanceKm: 216, duration: "4 hrs", sedanFare: 2299, suvFare: 2799 },
+    { from: "Ahmedabad", to: "Jamnagar", distanceKm: 305, duration: "5 hrs 45 mins", sedanFare: 3599, suvFare: 4200 },
+    { from: "Ahmedabad", to: "Vadodara", distanceKm: 112, duration: "2 hrs 10 mins", sedanFare: 1699, suvFare: 1999 },
+    { from: "Ahmedabad", to: "Surat", distanceKm: 265, duration: "4 hrs 45 mins", sedanFare: 3799, suvFare: 4499 },
+    { from: "Ahmedabad", to: "Statue of Unity (Kevadia)", distanceKm: 200, duration: "3 hrs 30 mins", sedanFare: 3399, suvFare: 3899 },
+    { from: "Ahmedabad", to: "Somnath", distanceKm: 410, duration: "7 hrs 30 mins", sedanFare: 5299, suvFare: 5699 },
+    { from: "Ahmedabad", to: "Dwarka", distanceKm: 440, duration: "8 hrs", sedanFare: 5599, suvFare: 5999 },
+    { from: "Ahmedabad", to: "Junagadh", distanceKm: 315, duration: "6 hrs", sedanFare: 3999, suvFare: 4499 },
+    { from: "Bharuch", to: "Vadodara", distanceKm: 75, duration: "1 hr 30 mins", sedanFare: 1899, suvFare: 2299 }
   ]
 };
 

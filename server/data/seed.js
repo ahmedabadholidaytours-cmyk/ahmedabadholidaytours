@@ -388,23 +388,13 @@ export const initialSeed = {
   ],
   "routes": [
     {
-      "id": "route-vadodara",
+      "id": "route-bhavnagar",
       "from": "Ahmedabad",
-      "to": "Vadodara",
-      "distanceKm": 112,
-      "duration": "2 hrs 10 mins",
-      "sedanFare": 1650,
-      "suvFare": 2450,
-      "popular": true
-    },
-    {
-      "id": "route-surat",
-      "from": "Ahmedabad",
-      "to": "Surat",
-      "distanceKm": 265,
-      "duration": "4 hrs 45 mins",
-      "sedanFare": 3200,
-      "suvFare": 4600,
+      "to": "Bhavnagar",
+      "distanceKm": 170,
+      "duration": "3 hrs 30 mins",
+      "sedanFare": 2399,
+      "suvFare": 2799,
       "popular": true
     },
     {
@@ -413,8 +403,38 @@ export const initialSeed = {
       "to": "Rajkot",
       "distanceKm": 216,
       "duration": "4 hrs",
-      "sedanFare": 2800,
-      "suvFare": 3900,
+      "sedanFare": 2299,
+      "suvFare": 2799,
+      "popular": true
+    },
+    {
+      "id": "route-jamnagar",
+      "from": "Ahmedabad",
+      "to": "Jamnagar",
+      "distanceKm": 305,
+      "duration": "5 hrs 45 mins",
+      "sedanFare": 3599,
+      "suvFare": 4200,
+      "popular": true
+    },
+    {
+      "id": "route-vadodara",
+      "from": "Ahmedabad",
+      "to": "Vadodara",
+      "distanceKm": 112,
+      "duration": "2 hrs 10 mins",
+      "sedanFare": 1699,
+      "suvFare": 1999,
+      "popular": true
+    },
+    {
+      "id": "route-surat",
+      "from": "Ahmedabad",
+      "to": "Surat",
+      "distanceKm": 265,
+      "duration": "4 hrs 45 mins",
+      "sedanFare": 3799,
+      "suvFare": 4499,
       "popular": true
     },
     {
@@ -423,18 +443,8 @@ export const initialSeed = {
       "to": "Statue of Unity (Kevadia)",
       "distanceKm": 200,
       "duration": "3 hrs 30 mins",
-      "sedanFare": 2750,
-      "suvFare": 3800,
-      "popular": true
-    },
-    {
-      "id": "route-dwarka",
-      "from": "Ahmedabad",
-      "to": "Dwarka",
-      "distanceKm": 440,
-      "duration": "8 hrs",
-      "sedanFare": 5400,
-      "suvFare": 7500,
+      "sedanFare": 3399,
+      "suvFare": 3899,
       "popular": true
     },
     {
@@ -443,28 +453,38 @@ export const initialSeed = {
       "to": "Somnath",
       "distanceKm": 410,
       "duration": "7 hrs 30 mins",
-      "sedanFare": 5100,
-      "suvFare": 7100,
+      "sedanFare": 5299,
+      "suvFare": 5699,
       "popular": true
     },
     {
-      "id": "route-bhuj",
+      "id": "route-dwarka",
       "from": "Ahmedabad",
-      "to": "Bhuj / Rann of Kutch",
-      "distanceKm": 340,
-      "duration": "6 hrs 30 mins",
-      "sedanFare": 4300,
-      "suvFare": 6000,
+      "to": "Dwarka",
+      "distanceKm": 440,
+      "duration": "8 hrs",
+      "sedanFare": 5599,
+      "suvFare": 5999,
       "popular": true
     },
     {
-      "id": "route-abu",
+      "id": "route-junagadh",
       "from": "Ahmedabad",
-      "to": "Mount Abu / Udaipur",
-      "distanceKm": 245,
-      "duration": "4 hrs 30 mins",
-      "sedanFare": 3100,
-      "suvFare": 4400,
+      "to": "Junagadh",
+      "distanceKm": 315,
+      "duration": "6 hrs",
+      "sedanFare": 3999,
+      "suvFare": 4499,
+      "popular": true
+    },
+    {
+      "id": "route-bharuch-vadodara",
+      "from": "Bharuch",
+      "to": "Vadodara",
+      "distanceKm": 75,
+      "duration": "1 hr 30 mins",
+      "sedanFare": 1899,
+      "suvFare": 2299,
       "popular": true
     }
   ],
