@@ -779,7 +779,6 @@ function renderPackagesTable() {
           <th>Package Title</th>
           <th>Region</th>
           <th>Duration</th>
-          <th>Price</th>
           <th>Vehicle</th>
           <th>Actions</th>
         </tr>
@@ -793,7 +792,6 @@ function renderPackagesTable() {
             <td><strong>${escapeHtml(p.title)}</strong></td>
             <td>${escapeHtml(p.region)}</td>
             <td>${escapeHtml(p.duration)}</td>
-            <td><strong>${formatINR(p.price)}</strong></td>
             <td>${escapeHtml(p.vehicleIncluded)}</td>
             <td>
               <div style="display:flex; gap:6px;">
@@ -821,8 +819,6 @@ window.openPackageModal = function (id = null) {
       <div class="field" style="grid-column:1 / -1;"><label>Package Title *</label><input name="title" value="${escapeHtml(p.title || "")}" required /></div>
       <div class="field"><label>Region</label><input name="region" value="${escapeHtml(p.region || "Saurashtra Coast")}" /></div>
       <div class="field"><label>Duration</label><input name="duration" value="${escapeHtml(p.duration || "3 Days / 2 Nights")}" /></div>
-      <div class="field"><label>Price (₹)</label><input name="price" type="number" value="${p.price || 8999}" required /></div>
-      <div class="field"><label>Price Unit</label><input name="priceUnit" value="${escapeHtml(p.priceUnit || "per person")}" /></div>
       <div class="field" style="grid-column:1 / -1;"><label>Vehicle Included</label><input name="vehicleIncluded" value="${escapeHtml(p.vehicleIncluded || "Innova Crysta / Sedan")}" /></div>
       ${buildImagePickerHtml(p.image, "images/pkg-dwarka.jpg")}
       <div class="field" style="grid-column:1 / -1;"><label>Highlights (comma separated)</label><input name="highlights" value="${escapeHtml((p.highlights || []).join(", "))}" /></div>

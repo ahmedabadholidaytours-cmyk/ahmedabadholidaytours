@@ -32,10 +32,10 @@ const FALLBACK_PUBLIC_DATA = {
     { id: "taxi-urbania", name: "Force Urbania Luxury Van", category: "Ultra-Luxury Group Van", seats: "16 + 1", ac: true, ratePerKm: 32, minKmPerDay: 300, driverAllowance: 600, localPackage: "₹7,500 (8 Hrs / 80 Km)", airportRate: "₹3,800", image: "images/fleet-tempo.jpg", badge: "Ultra Premium", features: ["Individual AC Louvers", "USB-C Every Seat", "Panoramic Windows", "Air Suspension"], description: "European-style luxury tourist van offering unmatched legroom and silent highway cruising for elite group tours in Gujarat." }
   ],
   packages: [
-    { id: "pkg-dwarka-somnath", title: "Dwarka, Somnath & Diu Sacred Yatra", region: "Saurashtra Coast", duration: "5 Days / 4 Nights", price: 14999, priceUnit: "per person (Min 4 Pax)", vehicleIncluded: "Innova Crysta / Sedan Option", image: "images/pkg-dwarka.jpg", rating: 4.9, highlights: ["Dwarkadhish Temple & Bet Dwarka Ferry", "Nageshwar Jyotirlinga & Rukmini Temple", "Somnath Jyotirlinga Evening Aarti"], inclusions: ["Private AC Cab from Ahmedabad", "3-Star Heritage Hotels", "Daily Breakfast", "All Sightseeing & Toll"], itinerary: ["Day 1: Ahmedabad to Jamnagar & Dwarka.", "Day 2: Dwarkadhish, Bet Dwarka & Nageshwar.", "Day 3: Porbandar to Somnath.", "Day 4: Somnath & Diu Beach.", "Day 5: Return to Ahmedabad."], description: "Complete pilgrimage and coastal Gujarat holiday starting from Ahmedabad covering two sacred Jyotirlingas, Bet Dwarka, Porbandar, and Diu." },
-    { id: "pkg-sou", title: "Statue of Unity & Narmada Valley Escape", region: "Central Gujarat", duration: "2 Days / 1 Night", price: 5499, priceUnit: "per person", vehicleIncluded: "AC Sedan / Ertiga", image: "images/pkg-sou.jpg", rating: 4.9, highlights: ["Statue of Unity Viewing Gallery", "Laser Projection Mapping Show", "Jungle Safari & Valley of Flowers"], inclusions: ["Round-trip AC Taxi from Ahmedabad", "Tent City / Resort Stay", "Breakfast & Dinner"], itinerary: ["Day 1: Ahmedabad to Kevadia -> Statue of Unity & Laser Show.", "Day 2: Sardar Sarovar Dam & Jungle Safari -> Return to Ahmedabad."], description: "Hassle-free weekend tour from Ahmedabad to the world's tallest statue at Ekta Nagar (Kevadia), complete with laser show and safari." },
-    { id: "pkg-kutch", title: "Rann of Kutch White Desert Festival", region: "Kutch Region", duration: "4 Days / 3 Nights", price: 12500, priceUnit: "per person", vehicleIncluded: "Innova Crysta / Ertiga", image: "images/pkg-kutch.jpg", rating: 4.8, highlights: ["Dhordo White Rann Sunset", "Kalo Dungar & Magnetic Hill", "Mandvi Vijay Vilas Palace"], inclusions: ["AC Cab Throughout Tour", "Luxury Bhunga / Tent Stay", "Cultural Folk Night"], itinerary: ["Day 1: Ahmedabad to Bhuj.", "Day 2: Dhordo White Rann Sunset.", "Day 3: Kalo Dungar & Mandvi Beach.", "Day 4: Return to Ahmedabad."], description: "Experience the magical white salt desert of Kutch from Ahmedabad with traditional mud Bhunga stays, Kutch handicrafts, and Mandvi beach." },
-    { id: "pkg-gir", title: "Gir National Park Lion Safari & Somnath", region: "Saurashtra Wildlife", duration: "3 Days / 2 Nights", price: 9800, priceUnit: "per person", vehicleIncluded: "AC Sedan / SUV", image: "images/pkg-gir.jpg", rating: 4.9, highlights: ["Gir Gypsy Safari", "Asiatic Lion Spotting", "Somnath Evening Aarti"], inclusions: ["Private AC Taxi", "Jungle Resort Stay", "All Meals at Resort"], itinerary: ["Day 1: Ahmedabad to Sasan Gir.", "Day 2: Morning Lion Safari & Somnath.", "Day 3: Junagadh Uparkot & Return."], description: "Thrilling wildlife and spiritual combo tour from Ahmedabad to Sasan Gir — the only home of Asiatic Lions — paired with Somnath." }
+    { id: "pkg-dwarka-somnath", title: "Dwarka, Somnath & Diu Sacred Yatra", region: "Saurashtra Coast", duration: "5 Days / 4 Nights", vehicleIncluded: "Innova Crysta / Sedan Option", image: "images/pkg-dwarka.jpg", rating: 4.9, highlights: ["Dwarkadhish Temple & Bet Dwarka Ferry", "Nageshwar Jyotirlinga & Rukmini Temple", "Somnath Jyotirlinga Evening Aarti"], inclusions: ["Private AC Cab from Ahmedabad", "3-Star Heritage Hotels", "Daily Breakfast", "All Sightseeing & Toll"], itinerary: ["Day 1: Ahmedabad to Jamnagar & Dwarka.", "Day 2: Dwarkadhish, Bet Dwarka & Nageshwar.", "Day 3: Porbandar to Somnath.", "Day 4: Somnath & Diu Beach.", "Day 5: Return to Ahmedabad."], description: "Complete pilgrimage and coastal Gujarat holiday starting from Ahmedabad covering two sacred Jyotirlingas, Bet Dwarka, Porbandar, and Diu." },
+    { id: "pkg-sou", title: "Statue of Unity & Narmada Valley Escape", region: "Central Gujarat", duration: "2 Days / 1 Night", vehicleIncluded: "AC Sedan / Ertiga", image: "images/pkg-sou.jpg", rating: 4.9, highlights: ["Statue of Unity Viewing Gallery", "Laser Projection Mapping Show", "Jungle Safari & Valley of Flowers"], inclusions: ["Round-trip AC Taxi from Ahmedabad", "Tent City / Resort Stay", "Breakfast & Dinner"], itinerary: ["Day 1: Ahmedabad to Kevadia -> Statue of Unity & Laser Show.", "Day 2: Sardar Sarovar Dam & Jungle Safari -> Return to Ahmedabad."], description: "Hassle-free weekend tour from Ahmedabad to the world's tallest statue at Ekta Nagar (Kevadia), complete with laser show and safari." },
+    { id: "pkg-kutch", title: "Rann of Kutch White Desert Festival", region: "Kutch Region", duration: "4 Days / 3 Nights", vehicleIncluded: "Innova Crysta / Ertiga", image: "images/pkg-kutch.jpg", rating: 4.8, highlights: ["Dhordo White Rann Sunset", "Kalo Dungar & Magnetic Hill", "Mandvi Vijay Vilas Palace"], inclusions: ["AC Cab Throughout Tour", "Luxury Bhunga / Tent Stay", "Cultural Folk Night"], itinerary: ["Day 1: Ahmedabad to Bhuj.", "Day 2: Dhordo White Rann Sunset.", "Day 3: Kalo Dungar & Mandvi Beach.", "Day 4: Return to Ahmedabad."], description: "Experience the magical white salt desert of Kutch from Ahmedabad with traditional mud Bhunga stays, Kutch handicrafts, and Mandvi beach." },
+    { id: "pkg-gir", title: "Gir National Park Lion Safari & Somnath", region: "Saurashtra Wildlife", duration: "3 Days / 2 Nights", vehicleIncluded: "AC Sedan / SUV", image: "images/pkg-gir.jpg", rating: 4.9, highlights: ["Gir Gypsy Safari", "Asiatic Lion Spotting", "Somnath Evening Aarti"], inclusions: ["Private AC Taxi", "Jungle Resort Stay", "All Meals at Resort"], itinerary: ["Day 1: Ahmedabad to Sasan Gir.", "Day 2: Morning Lion Safari & Somnath.", "Day 3: Junagadh Uparkot & Return."], description: "Thrilling wildlife and spiritual combo tour from Ahmedabad to Sasan Gir — the only home of Asiatic Lions — paired with Somnath." }
   ],
   routes: [
     { from: "Ahmedabad", to: "Bhavnagar", distanceKm: 170, duration: "3 hrs 30 mins", sedanFare: 2399, suvFare: 2799 },
@@ -242,7 +242,6 @@ function renderPackages() {
       <div class="card-media">
         <img src="${escapeHtml(resolveImg(p.image, "images/pkg-dwarka.jpg"))}" alt="${escapeHtml(p.title)}" loading="lazy" />
         <span class="card-badge">${escapeHtml(p.duration)}</span>
-        <span class="card-price-tag">${formatINR(p.price)}</span>
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -258,8 +257,7 @@ function renderPackages() {
           <button class="btn btn-outline" onclick="openItinerary('${escapeHtml(p.id)}')">Itinerary</button>
           <button class="btn btn-primary" onclick='openBookingModal(${JSON.stringify({
             serviceType: "Tour Package",
-            itemName: p.title,
-            estimatedAmount: p.price
+            itemName: p.title
           })})'>Book Package</button>
         </div>
       </div>
@@ -411,11 +409,8 @@ window.openItinerary = function (pkgId) {
     </div>
     <img src="${escapeHtml(resolveImg(pkg.image, "images/pkg-dwarka.jpg"))}" alt="${escapeHtml(pkg.title)}" style="width:100%; height:auto; max-height:340px; object-fit:contain; background:#f7f2eb; border-radius:14px; margin-bottom:14px;" />
     <p style="color:var(--muted); margin-top:0;">${escapeHtml(pkg.description)}</p>
-    <div style="display:flex; justify-content:space-between; align-items:center; background:var(--gold-soft); padding:12px 16px; border-radius:12px; margin-bottom:14px;">
-      <div>
-        <strong style="color:var(--maroon-dark); font-size:1.25rem;">${formatINR(pkg.price)}</strong>
-        <span style="font-size:0.82rem; color:var(--muted); display:block;">${escapeHtml(pkg.priceUnit)}</span>
-      </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:var(--gold-soft); padding:12px 16px; border-radius:12px; margin-bottom:14px;">
+      <span style="color:var(--maroon-dark); font-weight:700; font-size:0.95rem;">${escapeHtml(pkg.duration)}</span>
       <span class="chip" style="background:#fff;">Vehicle: ${escapeHtml(pkg.vehicleIncluded)}</span>
     </div>
     <h4 style="margin:0 0 8px; color:var(--maroon);">Day-by-Day Itinerary</h4>
@@ -429,8 +424,7 @@ window.openItinerary = function (pkgId) {
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <button class="btn btn-primary" style="flex:1;" onclick='closeItinerary(); openBookingModal(${JSON.stringify({
         serviceType: "Tour Package",
-        itemName: pkg.title,
-        estimatedAmount: pkg.price
+        itemName: pkg.title
       })})'>Book This Package</button>
       <a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/${state.settings.whatsapp}?text=${encodeURIComponent(
         `Hello ${state.settings.brandName}, please share details for ${pkg.title} (${pkg.duration}).`
@@ -450,7 +444,7 @@ window.openBookingModal = function (prefill = {}) {
   if (prefill.itemName) document.getElementById("bmItemName").value = prefill.itemName;
   if (prefill.pickupCity) document.getElementById("bmPickup").value = prefill.pickupCity;
   if (prefill.dropCity) document.getElementById("bmDrop").value = prefill.dropCity;
-  if (prefill.estimatedAmount) document.getElementById("bmEstimate").value = prefill.estimatedAmount;
+  document.getElementById("bmEstimate").value = prefill.estimatedAmount || "";
   const dateInput = document.getElementById("bmDate");
   if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
   modal.classList.add("open");

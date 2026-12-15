@@ -341,7 +341,6 @@ async function handleApi(req, res, pathname) {
         ...body,
         id: body.id || `pkg-${Date.now()}`,
         slug,
-        price: Number(body.price) || 4999,
         rating: Number(body.rating) || 4.9,
         featured: Boolean(body.featured),
         active: body.active !== false,
@@ -362,10 +361,11 @@ async function handleApi(req, res, pathname) {
         const body = await readJsonBody(req);
         const idx = db.packages.findIndex((p) => p.id === id);
         if (idx === -1) return sendJson(res, 404, { error: "Package not found" });
+        const { price, priceUnit, ...restBody } = body;
+        const { price: _oldPrice, priceUnit: _oldUnit, ...existing } = db.packages[idx];
         db.packages[idx] = {
-          ...db.packages[idx],
-          ...body,
-          price: Number(body.price ?? db.packages[idx].price)
+          ...existing,
+          ...restBody
         };
         writeDb(db);
         return sendJson(res, 200, db.packages[idx]);

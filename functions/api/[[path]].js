@@ -16,15 +16,25 @@ async function readDb(env) {
     const raw = await env.AHT_DB.get(DB_KEY);
     if (raw) {
       const db = JSON.parse(raw);
+      let changed = false;
       if (db.routesVersion !== ROUTES_SEED_VERSION) {
         db.routes = cloneSeed().routes;
         db.routesVersion = ROUTES_SEED_VERSION;
+        changed = true;
+      }
+      if (!db.packagesPriceRemoved && Array.isArray(db.packages)) {
+        db.packages = db.packages.map(({ price, priceUnit, ...rest }) => rest);
+        db.packagesPriceRemoved = true;
+        changed = true;
+      }
+      if (changed) {
         await env.AHT_DB.put(DB_KEY, JSON.stringify(db));
       }
       return { db, kvMissing: false };
     }
     const seeded = cloneSeed();
     seeded.routesVersion = ROUTES_SEED_VERSION;
+    seeded.packagesPriceRemoved = true;
     await env.AHT_DB.put(DB_KEY, JSON.stringify(seeded));
     return { db: seeded, kvMissing: false };
   }
@@ -292,7 +302,6 @@ export async function onRequest(context) {
         ...body,
         id: body.id || `pkg-${Date.now()}`,
         slug,
-        price: Number(body.price) || 4999,
         rating: Number(body.rating) || 4.9,
         featured: Boolean(body.featured),
         active: body.active !== false,
@@ -311,7 +320,9 @@ export async function onRequest(context) {
       if (request.method === "PUT") {
         const idx = db.packages.findIndex((p) => p.id === id);
         if (idx === -1) return json({ error: "Package not found" }, 404);
-        db.packages[idx] = { ...db.packages[idx], ...body, price: Number(body.price ?? db.packages[idx].price) };
+        const { price, priceUnit, ...restBody } = body;
+        const { price: _oldPrice, priceUnit: _oldUnit, ...existing } = db.packages[idx];
+        db.packages[idx] = { ...existing, ...restBody };
         await writeDb(env, db);
         return json(db.packages[idx]);
       }
